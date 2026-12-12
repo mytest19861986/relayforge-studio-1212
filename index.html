@@ -5,27 +5,109 @@
     content="width=device-width, initial-scale=1"
   /><title>RelayForge | میز انتشار</title
   ><link rel="stylesheet" href="/style.css" />
-  <body>
+  <link rel="stylesheet" href="/panel.css" />
+  <body class="guest">
     <header>
-      <div class="bar">
-        <strong dir="ltr"><i>↗</i> RelayForge</strong>
-        <nav hidden>
-          <button data-page="compose">میز انتشار</button
-          ><button data-page="history">تاریخچه</button
-          ><button data-page="channels">کانال‌ها</button>
-        </nav>
-        <button id="exit" hidden>خروج</button>
+      <div class="brand" dir="ltr">
+        <i><img src="/icons/layers.svg" alt="" /></i>RelayForge
+      </div>
+      <nav hidden></nav>
+      <div class="foot">
+        <div id="identity"></div>
+        <button id="exit" hidden>
+          <img src="/icons/log-out.svg" alt="" /> خروج از حساب
+        </button>
       </div>
     </header>
     <main>
+      <div id="top" hidden>
+        <div id="crumb"></div>
+        <div class="row">
+          <button id="reload" aria-label="تازه‌سازی">
+            <img src="/icons/refresh-cw.svg" alt="" /></button
+          ><button id="alerts" aria-label="اعلان‌ها">
+            <img src="/icons/bell.svg" alt="" /></button
+          ><button id="avatar"></button>
+        </div>
+      </div>
       <aside id="banner" hidden>
         محیط تمرینی · اطلاعات ساختگی است و هیچ پیامی ارسال نمی‌شود.
       </aside>
+      <section id="calendar" hidden></section>
+      <section id="home" hidden></section>
+      <section id="team" hidden>
+        <h1>مدیریت کاربران</h1>
+        <form id="create" class="card fields">
+          <label>نام نمایشی<input name="label" required /></label
+          ><label>نام کاربری<input dir="ltr" name="login" required /></label
+          ><label
+            >رمز اولیه<input
+              type="password"
+              minlength="10"
+              name="password"
+              required
+              autocomplete="new-password" /></label
+          ><button class="primary">افزودن کاربر</button>
+        </form>
+        <input id="findUser" placeholder="جست‌وجوی نام یا نام کاربری" />
+        <article id="people" class="card"></article>
+      </section>
+      <section id="activity" hidden>
+        <h1>گزارش فعالیت</h1>
+        <article id="events" class="card"></article>
+      </section>
+      <section id="account" hidden>
+        <h1>حساب کاربری</h1>
+        <form id="profile" class="card">
+          <label>نام نمایشی<input name="label" required /></label
+          ><label
+            >رمز فعلی<input
+              type="password"
+              name="current"
+              required
+              autocomplete="current-password" /></label
+          ><label
+            >رمز جدید (اختیاری)<input
+              type="password"
+              name="password"
+              minlength="10"
+              autocomplete="new-password" /></label
+          ><button class="primary">ذخیره تغییرات</button>
+        </form>
+      </section>
+      <dialog id="manage">
+        <form id="change">
+          <h2 id="manageTitle"></h2>
+          <p id="manageText"></p>
+          <input
+            name="password"
+            type="password"
+            minlength="10"
+            autocomplete="new-password"
+            placeholder="رمز جدید"
+          />
+          <div class="row">
+            <button class="primary">تأیید</button
+            ><button type="button" id="dismiss">انصراف</button>
+          </div>
+          <p id="managementError"></p>
+        </form>
+      </dialog>
+
       <form id="login" class="card narrow">
-        <small>RELAYFORGE / STUDIO</small>
-        <h1>ورود به میز انتشار</h1>
+        <div class="brand" dir="ltr">
+          <i><img src="/icons/layers.svg" alt="" /></i>RelayForge
+        </div>
+        <h1>ورود به پنل</h1>
         <label
-          >رمز مدیر<input
+          >نام کاربری<input
+            name="login"
+            dir="ltr"
+            value="admin"
+            required
+            autocomplete="username" /></label
+        ><label
+          >رمز عبور<input
             type="password"
             name="password"
             required
@@ -124,6 +206,13 @@
       <section hidden id="history">
         <small>STUDIO / 02</small>
         <h1>تاریخچهٔ انتشار</h1>
+        <div class="row filters">
+          <input id="search" placeholder="جست‌وجوی متن یا مقصد" /><select
+            aria-label="وضعیت"
+            id="filter"
+          ></select
+          ><button id="download">خروجی CSV</button>
+        </div>
         <div id="jobs"></div>
       </section>
       <dialog id="modal">
@@ -141,6 +230,7 @@
       </dialog>
       <div id="notice" role="status" hidden></div>
     </main>
+    <script src="/panel.js"></script>
     <script src="/app.js"></script>
   </body>
 </html>

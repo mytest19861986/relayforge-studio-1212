@@ -20,6 +20,7 @@
   "homepage": "https://github.com/mytest19861986/relayforge-studio-1212#readme",
   "dependencies": {
     "@fontsource/vazirmatn": "^5.3.1",
+    "lucide-static": "^1.91.0",
     "prettier": "^3.10.2"
   }
 }

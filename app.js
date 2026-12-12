@@ -26,8 +26,8 @@ const statuses = {
 };
 $("banner").hidden = !demo;
 $("hint").textContent = demo
-  ? "برای تمرین از رمز demo استفاده کنید."
-  : "رمز در فایل .local.secret در پوشهٔ پروژه است.";
+  ? "ورود تمرینی با admin یا user و رمز demo"
+  : "برای دریافت حساب با مدیر سامانه تماس بگیرید.";
 $("tz").textContent =
   "پیش‌فرض انتشار فوری است • " +
   Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -46,9 +46,10 @@ async function api(op, body = {}) {
     await fetch("/api", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...body, op }),
+      body: JSON.stringify({ ...body, op, actor: data?.me.login }),
     })
   ).json();
+  if (result.error === "وارد شوید" && data) location.reload();
   if (result.error) throw Error(result.error);
   return result;
 }
@@ -76,22 +77,39 @@ function bind(id, fn, event = "click") {
 }
 function navigate(id) {
   page = id;
+  panel(id);
+
   for (const btn of document.querySelectorAll("[data-page]")) {
     $(btn.dataset.page).hidden = btn.dataset.page !== page;
     btn.classList.toggle("selected", btn.dataset.page === page);
     btn.onclick = () => navigate(btn.dataset.page);
   }
-  if (page === "history") refresh().catch((e) => notify(e.message));
+  if (["home", "calendar", "history", "activity", "team"].includes(id))
+    refresh()
+      .then(() => {
+        if (page === id) panel(id);
+      })
+      .catch((e) => notify(e.message));
 }
 async function refresh() {
-  data = await api("state");
-  const groups = Object.groupBy(data.jobs, (j) => j.batch);
+  const next = await api("state");
+  if (data && next.me.login !== data.me.login) {
+    location.reload();
+    throw Error("حساب تغییر کرد");
+  }
+  data = next;
+  renderHistory();
+}
+function renderHistory() {
+  const groups = Object.groupBy(filtered(), (j) => j.batch);
   $("jobs").innerHTML =
     Object.entries(groups)
       .map(
         ([id, rows]) =>
           '<article class="card"><h2>' +
-          statuses[data.summary[id]] +
+          (rows.every((j) => j.state === rows[0].state)
+            ? statuses[rows[0].state]
+            : statuses[data.summary[id]]) +
           " · " +
           rows.filter((j) => j.state === "sent").length +
           " از " +
@@ -162,7 +180,9 @@ async function init() {
     )
     .join("");
   selectSource();
-  navigate(data.channels.length ? "compose" : "channels");
+  document.body.classList.remove("guest");
+  sidebar();
+  navigate("home");
 }
 function selectSource() {
   post = null;
