@@ -1,0 +1,25 @@
+{
+  "name": "relayforge-studio-1212",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.mjs",
+  "scripts": {
+    "test": "node --test",
+    "start": "node server.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mytest19861986/relayforge-studio-1212.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/mytest19861986/relayforge-studio-1212/issues"
+  },
+  "homepage": "https://github.com/mytest19861986/relayforge-studio-1212#readme",
+  "dependencies": {
+    "@fontsource/vazirmatn": "^5.3.1",
+    "prettier": "^3.10.2"
+  }
+}

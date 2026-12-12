@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>RelayForge | میز انتشار</title
+  ><link rel="stylesheet" href="/style.css" />
+  <body>
+    <header>
+      <div class="bar">
+        <strong dir="ltr"><i>↗</i> RelayForge</strong>
+        <nav hidden>
+          <button data-page="compose">میز انتشار</button
+          ><button data-page="history">تاریخچه</button
+          ><button data-page="channels">کانال‌ها</button>
+        </nav>
+        <button id="exit" hidden>خروج</button>
+      </div>
+    </header>
+    <main>
+      <aside id="banner" hidden>
+        محیط تمرینی · اطلاعات ساختگی است و هیچ پیامی ارسال نمی‌شود.
+      </aside>
+      <form id="login" class="card narrow">
+        <small>RELAYFORGE / STUDIO</small>
+        <h1>ورود به میز انتشار</h1>
+        <label
+          >رمز مدیر<input
+            type="password"
+            name="password"
+            required
+            autocomplete="current-password"
+        /></label>
+        <p id="hint"></p>
+        <button class="primary">ورود</button>
+      </form>
+      <section id="channels" hidden>
+        <h1>مدیریت کانال‌ها</h1>
+        <div class="grid">
+          <article class="card">
+            <h2>اتصال‌های من</h2>
+            <div id="list"></div>
+          </article>
+          <form class="card" id="connect">
+            <h2>اتصال کانال</h2>
+            <label
+              >پیام‌رسان<select name="platform">
+                <option>Telegram</option>
+                <option>Bale</option>
+                <option>Eitaa</option>
+              </select></label
+            ><label>نام نمایشی<input required name="name" /></label
+            ><label
+              >شناسه عددی کانال<input required name="chat" dir="ltr" /></label
+            ><label
+              >کاربرد<select name="mode">
+                <option value="read">مبدأ</option>
+                <option value="write">مقصد</option>
+                <option value="both">هر دو</option>
+              </select></label
+            ><label
+              >توکن ربات اختصاصی<input
+                type="password"
+                autocomplete="off"
+                name="token"
+                required
+                dir="ltr"
+            /></label>
+            <p>
+              برای هر مبدأ ربات جداگانه لازم است. دریافت، صف آن ربات را مصرف
+              می‌کند. ثبت دوباره همان شناسه، اتصال قبلی را جایگزین می‌کند.
+              ایتایار فقط برای ارسال آزمایشی پشتیبانی می‌شود و ممکن است پیام
+              واقعی منتشر کند.
+            </p>
+            <button class="primary">بررسی و ثبت</button>
+          </form>
+        </div>
+      </section>
+      <section id="compose" hidden>
+        <small>STUDIO / 01</small>
+        <h1>انتشار تازه</h1>
+        <div class="grid">
+          <div>
+            <article class="card">
+              <h2><b>۱</b> انتخاب مبدأ</h2>
+              <div class="row">
+                <select id="source" aria-label="کانال مبدأ"></select
+                ><button id="pull">دریافت پیام‌ها</button>
+              </div>
+              <p>فقط متن پیام‌های اخیر قابل دسترس است. رسانه منتقل نمی‌شود.</p>
+              <div id="posts"></div>
+            </article>
+            <article class="card">
+              <h2><b>۲</b> متن انتشار</h2>
+              <textarea
+                id="content"
+                rows="6"
+                placeholder="یک پیام از مبدأ انتخاب کنید"
+                disabled
+              ></textarea>
+              <div class="row">
+                <button id="ai">✧ بازنویسی با هوش مصنوعی</button
+                ><button id="reset">متن اصلی</button>
+              </div>
+              <p>بازنویسی با Ollama روی همین رایانه انجام می‌شود.</p>
+            </article>
+          </div>
+          <div>
+            <article class="card">
+              <h2><b>۳</b> مقصدها</h2>
+              <div id="targets"></div>
+            </article>
+            <article class="card">
+              <h2><b>۴</b> زمان انتشار</h2>
+              <label
+                ><input id="later" type="checkbox" /> زمان‌بندی برای بعد</label
+              ><input type="datetime-local" id="due" hidden />
+              <p id="tz"></p>
+              <button class="primary" id="preview">مشاهدهٔ پیش‌نمایش ←</button>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section hidden id="history">
+        <small>STUDIO / 02</small>
+        <h1>تاریخچهٔ انتشار</h1>
+        <div id="jobs"></div>
+      </section>
+      <dialog id="modal">
+        <h2>پیش‌نمایش انتشار</h2>
+        <div id="review"></div>
+        <label id="approval"
+          ><input type="checkbox" id="approve" /> تغییرات، اعداد و نام‌ها را
+          بررسی و تأیید کردم</label
+        >
+        <div class="row">
+          <button class="primary" id="publish">تأیید و انتشار</button
+          ><button id="back">ویرایش</button>
+        </div>
+        <p id="warning"></p>
+      </dialog>
+      <div id="notice" role="status" hidden></div>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

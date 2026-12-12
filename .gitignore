@@ -1,0 +1,7 @@
+node_modules/
+.local*
+.env*
+*.db*
+*.log
+*.key
+*.secret
